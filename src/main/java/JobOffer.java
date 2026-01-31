@@ -1,6 +1,9 @@
 import java.util.HashSet;
+import java.util.Objects;
 
-public class JobOffer implements Comparable<JobOffer>{
+public class JobOffer implements Comparable<JobOffer> {
+    private static final double AUT_COLLECTIVE_MIN_PAY = 1614;
+
     private int id;
     private String description;
     private String company;
@@ -13,14 +16,15 @@ public class JobOffer implements Comparable<JobOffer>{
         this.id = id;
         this.description = description;
         this.company = company;
-        this.minPay = minPay;
+        this.setMinPay(minPay);
+        this.setMaxPay(1.5 * this.getMinPay());
         this.isPremium = isPremium;
         this.requiredSkills = requiredSkills;
     }
 
     public JobOffer(int id, String description, String company, double minPay, double maxPay, HashSet<Skill> requiredSkills, boolean isPremium) {
         this(id, description, company, minPay, requiredSkills, isPremium);
-        this.maxPay = maxPay;
+        this.setMaxPay(maxPay);
     }
 
     public int getId() {
@@ -52,15 +56,37 @@ public class JobOffer implements Comparable<JobOffer>{
     }
 
     public void setMinPay(double minPay) {
+        if(minPay < AUT_COLLECTIVE_MIN_PAY || (minPay > this.getMaxPay() && this.getMaxPay() > 0)){
+            throw new IllegalArgumentException("Invalid pay specified!");
+        }
         this.minPay = minPay;
     }
 
     public void setMaxPay(double maxPay) {
-        this.maxPay = maxPay;
+        if(maxPay < this.getMinPay()){
+            throw new IllegalArgumentException("Invalid pay specified!");
+        }
+            this.maxPay = maxPay;
     }
 
     @Override
     public int compareTo(JobOffer o) {
-        return 0;
+        int compareIsPrem = -Boolean.compare(this.isPremium(), o.isPremium());
+        if(compareIsPrem == 0){
+            return -Double.compare(this.getMaxPay(), o.getMaxPay());
+        }
+        return compareIsPrem;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        JobOffer jobOffer = (JobOffer) o;
+        return id == jobOffer.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }
