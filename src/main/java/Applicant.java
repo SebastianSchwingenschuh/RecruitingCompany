@@ -6,7 +6,7 @@ public class Applicant implements JobObserver {
     private double desiredPay;
     private HashSet<Skill> skills;
 
-    private  double highestPossiblePay;
+    private double highestPossiblePay;
     private int relevantJobOfferCount;
 
     public Applicant(String name, double desiredPay) {
@@ -25,7 +25,7 @@ public class Applicant implements JobObserver {
         return desiredPay;
     }
 
-    public double getHighestPossiblePay(){
+    public double getHighestPossiblePay() {
         return highestPossiblePay;
     }
 
@@ -33,17 +33,17 @@ public class Applicant implements JobObserver {
         return relevantJobOfferCount;
     }
 
-    public boolean addSkill(Skill skill){
-        if(this.skills.contains(skill)){
+    public boolean addSkill(Skill skill) {
+        if (this.skills.contains(skill)) {
             return false;
         }
         skills.add(skill);
         return true;
     }
 
-    public boolean hasSkills(Collection<Skill> skills){
-        for (Skill skill : skills){
-            if(!this.skills.contains(skill)){
+    public boolean hasSkills(Collection<Skill> skills) {
+        for (Skill skill : skills) {
+            if (!this.skills.contains(skill)) {
                 return false;
             }
         }
@@ -52,14 +52,14 @@ public class Applicant implements JobObserver {
 
     @Override
     public boolean offerJob(JobOffer jobOffer) {
-        if(jobOffer.getMaxPay() < this.desiredPay
-                || !this.hasSkills(jobOffer.getRequiredSkills())){
+        if (jobOffer.getMaxPay() < this.desiredPay
+                || !this.hasSkills(jobOffer.getRequiredSkills())) {
             return false;
         }
-        if(this.highestPossiblePay < jobOffer.getMaxPay()){
+        if (this.highestPossiblePay < jobOffer.getMaxPay()) {
             this.highestPossiblePay = jobOffer.getMaxPay();
         }
-        this.relevantJobOfferCount ++;
+        this.relevantJobOfferCount++;
         return true;
     }
 }

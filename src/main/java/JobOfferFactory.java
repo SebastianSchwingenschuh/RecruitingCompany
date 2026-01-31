@@ -15,12 +15,12 @@ public class JobOfferFactory {
         double payMax;
         try {
             payMax = Double.parseDouble(parts[6].strip());
-        } catch (NumberFormatException e){
+        } catch (NumberFormatException e) {
             payMax = 0;
         }
         HashSet<Skill> requiredSkills = new HashSet<>();
         String[] skillsRaw = parts[7].strip().split(",");
-        for (String skill : skillsRaw){
+        for (String skill : skillsRaw) {
             requiredSkills.add(Skill.valueOf(skill.strip()));
         }
 

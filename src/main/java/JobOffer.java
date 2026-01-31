@@ -57,26 +57,25 @@ public class JobOffer implements Comparable<JobOffer> {
     }
 
     public void setMinPay(double minPay) {
-        if(minPay < AUT_COLLECTIVE_MIN_PAY || (minPay > this.getMaxPay() && this.getMaxPay() > 0)){
+        if (minPay < AUT_COLLECTIVE_MIN_PAY || (minPay > this.getMaxPay() && this.getMaxPay() > 0)) {
             throw new IllegalArgumentException(String.format("Invalid pay specified!", minPay, this.getMaxPay()));
         }
         this.minPay = minPay;
     }
 
     public void setMaxPay(double maxPay) {
-        if(maxPay == 0){
+        if (maxPay == 0) {
             maxPay = this.getMinPay() * MAX_PAY_FACTOR;
-        }
-        else if(maxPay < this.getMinPay()){
+        } else if (maxPay < this.getMinPay()) {
             throw new IllegalArgumentException(String.format("Invalid pay specified!", this.getMinPay(), maxPay));
         }
-            this.maxPay = maxPay;
+        this.maxPay = maxPay;
     }
 
     @Override
     public int compareTo(JobOffer o) {
         int compareIsPrem = -Boolean.compare(this.isPremium(), o.isPremium());
-        if(compareIsPrem == 0){
+        if (compareIsPrem == 0) {
             return -Double.compare(this.getMaxPay(), o.getMaxPay());
         }
         return compareIsPrem;

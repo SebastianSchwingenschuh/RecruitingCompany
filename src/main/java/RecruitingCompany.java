@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
 
-public class RecruitingCompany implements JobSubject{
+public class RecruitingCompany implements JobSubject {
     private static final int PREMIUM_OFFER_PLACEMENT = 1000;
     private static final int NORMAL_OFFER_PLACEMENT = 500;
     private static final int INTERESTED_APPLICANT_BONUS = 200;
@@ -24,8 +24,8 @@ public class RecruitingCompany implements JobSubject{
         return revenue;
     }
 
-    public void placeOffer(JobOffer jobOffer){
-        if(jobOffer.isPremium()){
+    public void placeOffer(JobOffer jobOffer) {
+        if (jobOffer.isPremium()) {
             revenue += PREMIUM_OFFER_PLACEMENT;
         } else {
             revenue += NORMAL_OFFER_PLACEMENT;
@@ -37,25 +37,25 @@ public class RecruitingCompany implements JobSubject{
         //link;is_premium;description;company;experience;min_pay;max_pay;qualifications
         //https://www.karriere.at/jobs/5799902;;Data Scientist;7LYTIX GmbH;3;2556.0;;AI,DB
 
-        try{
+        try {
             List<String> lines = Files.readAllLines(Path.of(filePath));
             lines.removeFirst();
-            for (String line : lines){
+            for (String line : lines) {
                 placeOffer(JobOfferFactory.createFromString(line));
             }
-        } catch (IOException e){
+        } catch (IOException e) {
             throw new RuntimeException("Exception occured while reading file", e.getCause());
         }
     }
 
-    public boolean sendOutOffer(){
+    public boolean sendOutOffer() {
         JobOffer firstOffer = jobOffers.poll();
-        if(firstOffer == null){
+        if (firstOffer == null) {
             return false;
         }
-        for (JobObserver jobObserver : observers){
+        for (JobObserver jobObserver : observers) {
             boolean interested = jobObserver.offerJob(firstOffer);
-            if(interested){
+            if (interested) {
                 revenue += INTERESTED_APPLICANT_BONUS;
             }
         }
@@ -64,7 +64,7 @@ public class RecruitingCompany implements JobSubject{
 
     @Override
     public void registerObserver(JobObserver jobObserver) {
-        if(!observers.contains(jobObserver)){
+        if (!observers.contains(jobObserver)) {
             observers.add(jobObserver);
         }
     }
