@@ -3,6 +3,7 @@ import java.util.Objects;
 
 public class JobOffer implements Comparable<JobOffer> {
     private static final double AUT_COLLECTIVE_MIN_PAY = 1614;
+    private static final double MAX_PAY_FACTOR = 1.5;
 
     private int id;
     private String description;
@@ -17,7 +18,7 @@ public class JobOffer implements Comparable<JobOffer> {
         this.description = description;
         this.company = company;
         this.setMinPay(minPay);
-        this.setMaxPay(1.5 * this.getMinPay());
+        this.setMaxPay(MAX_PAY_FACTOR * this.getMinPay());
         this.isPremium = isPremium;
         this.requiredSkills = requiredSkills;
     }
@@ -57,14 +58,17 @@ public class JobOffer implements Comparable<JobOffer> {
 
     public void setMinPay(double minPay) {
         if(minPay < AUT_COLLECTIVE_MIN_PAY || (minPay > this.getMaxPay() && this.getMaxPay() > 0)){
-            throw new IllegalArgumentException("Invalid pay specified!");
+            throw new IllegalArgumentException(String.format("Invalid pay specified!", minPay, this.getMaxPay()));
         }
         this.minPay = minPay;
     }
 
     public void setMaxPay(double maxPay) {
-        if(maxPay < this.getMinPay()){
-            throw new IllegalArgumentException("Invalid pay specified!");
+        if(maxPay == 0){
+            maxPay = this.getMinPay() * MAX_PAY_FACTOR;
+        }
+        else if(maxPay < this.getMinPay()){
+            throw new IllegalArgumentException(String.format("Invalid pay specified!", this.getMinPay(), maxPay));
         }
             this.maxPay = maxPay;
     }
