@@ -53,7 +53,7 @@ public class Applicant implements JobObserver {
     @Override
     public boolean offerJob(JobOffer jobOffer) {
         if(jobOffer.getMaxPay() < this.desiredPay
-                || this.hasSkills(jobOffer.getRequiredSkills())){
+                || !this.hasSkills(jobOffer.getRequiredSkills())){
             return false;
         }
         if(this.highestPossiblePay < jobOffer.getMaxPay()){
